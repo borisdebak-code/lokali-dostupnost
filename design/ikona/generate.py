@@ -1,4 +1,4 @@
-"""Ikona Kaj Ja Znam (KJZ): pinta kojoj je pjena mozak + prekriženi vilica i nož.
+"""STARA ikona (pinta s pjenom-mozgom). Konačna ikona sada se radi u design/ikona-ja/generate.py.
 Generira SVG-ove u design/ikona/ (pokreni: python3 design/ikona/generate.py)."""
 import os
 
@@ -9,7 +9,7 @@ BEER_LIGHT = '#FFD596'
 FOAM = '#FFF4DE'
 FOLD = '#E2C48E'
 WHITE = '#FFFFFF'
-OUT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ikona-prijedlozi', 'stara-pinta')
 
 
 def fork(x, y, s, color):

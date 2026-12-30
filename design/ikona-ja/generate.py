@@ -105,3 +105,74 @@ for i, s in enumerate([v1, v2, v3, v4], 1):
     with open(os.path.join(OUT, f'prijedlog_{i}.svg'), 'w') as f:
         f.write(s)
 print('ok')
+
+
+# ---------------------------------------------------------------------------
+# KONAČNA IKONA: boje kao prijedlog 3 (pola-pola), ruke kao prijedlog 1 (dlanovi gore),
+# na lijevom dlanu burger, na desnom žuto pivo s pjenom-mozgom.
+# ---------------------------------------------------------------------------
+DARK = '#3D0A2E'
+
+
+def burger(x, y, w, bun, patty, cheese, seed, gap):
+    """Burger; (x, y) = sredina dna, w = širina."""
+    g = []
+    h_bot, h_pat, h_top = w * 0.17, w * 0.17, w * 0.42
+    yb = 0
+    g.append(f'<rect x="{-w*0.47}" y="{yb-h_bot}" width="{w*0.94}" height="{h_bot}" rx="{h_bot*0.45}" fill="{bun}"/>')
+    yb -= h_bot + w * 0.03
+    g.append(f'<rect x="{-w*0.5}" y="{yb-h_pat}" width="{w}" height="{h_pat}" rx="{h_pat*0.5}" fill="{patty}"/>')
+    yb -= h_pat
+    # sir s kapima preko pljeskavice
+    c = w * 0.09
+    g.append(f'<path d="M{-w*0.5} {yb} L{w*0.5} {yb} L{w*0.5} {yb+c*0.6} L{w*0.28} {yb+c*0.6} L{w*0.2} {yb+c*1.6} '
+             f'L{w*0.12} {yb+c*0.6} L{-w*0.18} {yb+c*0.6} L{-w*0.26} {yb+c*1.4} L{-w*0.34} {yb+c*0.6} L{-w*0.5} {yb+c*0.6} Z" fill="{cheese}"/>')
+    yb -= w * 0.03
+    g.append(f'<path d="M{-w*0.5} {yb} Q{-w*0.5} {yb-h_top} 0 {yb-h_top} Q{w*0.5} {yb-h_top} {w*0.5} {yb} Z" fill="{bun}"/>')
+    for sx, sy, r in [(-0.22, 0.55, 0), (0.0, 0.75, 25), (0.2, 0.55, -20), (-0.08, 0.4, 70), (0.12, 0.33, 40), (-0.3, 0.25, -40), (0.32, 0.22, 30)]:
+        g.append(f'<ellipse cx="{w*sx}" cy="{yb-h_top*sy}" rx="{w*0.035}" ry="{w*0.018}" fill="{seed}" transform="rotate({r} {w*sx} {yb-h_top*sy})"/>')
+    return f'<g transform="translate({x} {y})">{"".join(g)}</g>'
+
+
+ARM_L, ARM_R = [(20, 343), (20, 300)], [(825, 346), (825, 300)]
+CENTER, R_CONTENT = (430, 285), 560     # središte i polumjer kruga u koji sve stane (koordinate lika)
+
+
+def final_art(mono=None):
+    if mono:
+        return (figure(mono, 'none', ARM_L, ARM_R) + burger(20, 300, 250, mono, mono, mono, 'none', None)
+                + pint(825, 300, 250, 0, mono, mono, foam=mono))
+    clipL = f'<clipPath id="L"><rect x="-2000" y="-2000" width="{2000+half}" height="5000"/></clipPath>'
+    clipR = f'<clipPath id="R"><rect x="{half}" y="-2000" width="5000" height="5000"/></clipPath>'
+    return (f'<defs>{clipL}{clipR}</defs><g clip-path="url(#L)">{figure(PLUM, YELLOW, ARM_L, ARM_R)}</g>'
+            f'<g clip-path="url(#R)">{figure(YELLOW, PLUM, ARM_L, ARM_R)}</g>'
+            + burger(20, 300, 250, PLUM, DARK, CREAM, CREAM, YELLOW)
+            + pint(825, 300, 250, 0, YELLOW, CREAM, brain=True))
+
+
+def place(body, radius_px):
+    s = radius_px / R_CONTENT
+    return s, f'<g transform="translate({512 - CENTER[0]*s} {512 - CENTER[1]*s}) scale({s})">{body}</g>'
+
+
+def split_bg(s):
+    x = 512 + (half - CENTER[0]) * s
+    return f'<rect width="1024" height="1024" fill="{YELLOW}"/><rect x="{x}" width="{1024-x}" height="1024" fill="{PLUM}"/>'
+
+
+def svg(inner):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">{inner}</svg>'
+
+
+final = {}
+s, g = place(final_art(), 470)
+final['icon.svg'] = svg(split_bg(s) + g)                          # pun kvadrat (iOS, favicon, logo)
+s, g = place(final_art(), 330)                                    # Android: unutar sigurne zone
+final['android-foreground.svg'] = svg(g)
+final['android-background.svg'] = svg(split_bg(s))
+final['android-monochrome.svg'] = svg(place(final_art(mono='#FFFFFF'), 330)[1])
+DST = os.path.join(os.path.dirname(OUT), 'ikona')
+for name, content in final.items():
+    with open(os.path.join(DST, name), 'w') as f:
+        f.write(content)
+print('konačna ikona ok')

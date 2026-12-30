@@ -88,9 +88,10 @@ Lokal koji nije u bazi doda se ako su upisani `lat` i `lng`. Može i ručno u Su
 
 ## Ikona
 
-Ikona: pinta kojoj je pjena mozak, iza prekriženi vilica i nož (boje iz loga Kaj Ja Znam: ljubičasta #650F4C, žuta #FFB951).
-Izvor je `design/ikona/generate.py` (SVG); PNG-ovi u `assets/` napravljeni su iz tih SVG-ova.
-Raniji prijedlozi su u `design/ikona-prijedlozi/`.
+Ikona: lik „JA" iz loga Kaj Ja Znam (glava-osmerokut, „J" i „A" s rukama) na pozadini pola žuta (#FFB951),
+pola ljubičasta (#650F4C), kao na njihovim objavama. Na lijevom dlanu je burger, na desnom pivo s pjenom-mozgom.
+Izvor je `design/ikona-ja/generate.py` (SVG-ovi idu u `design/ikona/`); PNG-ovi u `assets/` napravljeni su iz njih.
+Prijedlozi su u `design/ikona-ja/` (pregled.png, konacna.png), a stariji u `design/ikona-prijedlozi/`.
 
 ## Aplikacija
 
