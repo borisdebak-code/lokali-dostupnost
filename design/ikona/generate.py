@@ -1,4 +1,4 @@
-"""Ikona FFF · Fast Facts Finder: pinta kojoj je pjena mozak + prekriženi vilica i nož.
+"""Ikona Kaj Ja Znam (KJZ): pinta kojoj je pjena mozak + prekriženi vilica i nož.
 Generira SVG-ove u design/ikona/ (pokreni: python3 design/ikona/generate.py)."""
 import os
 
