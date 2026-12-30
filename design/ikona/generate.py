@@ -2,10 +2,10 @@
 Generira SVG-ove u design/ikona/ (pokreni: python3 design/ikona/generate.py)."""
 import os
 
-NAVY = '#1B2A4A'
-CUTLERY = '#5B74A8'
-BEER = '#F5A524'
-BEER_LIGHT = '#FFC65C'
+PLUM = '#650F4C'       # ljubičasta iz loga Kaj Ja Znam
+CUTLERY = '#A04A86'
+BEER = '#FFB951'       # žuta iz loga Kaj Ja Znam
+BEER_LIGHT = '#FFD596'
 FOAM = '#FFF4DE'
 FOLD = '#E2C48E'
 WHITE = '#FFFFFF'
@@ -81,11 +81,11 @@ art = cutlery(CUTLERY) + glass() + foam_brain()
 mono = cutlery(WHITE) + glass(mono=WHITE) + foam_brain(mono=WHITE)
 
 files = {
-    'icon.svg': svg(art, NAVY),                                  # iOS / opća ikona (pun kvadrat)
+    'icon.svg': svg(art, PLUM),                                  # iOS / opća ikona (pun kvadrat)
     'android-foreground.svg': svg(scaled(art, 0.68)),            # prozirna pozadina
-    'android-background.svg': svg('', NAVY),
+    'android-background.svg': svg('', PLUM),
     'android-monochrome.svg': svg(scaled(mono, 0.68)),
-    'splash.svg': svg(scaled(art, 0.9)),                         # na tamnoplavoj pozadini splash ekrana
+    'splash.svg': svg(scaled(art, 0.9)),                         # na ljubičastoj pozadini splash ekrana
     'logo.svg': svg(scaled(cutlery(CUTLERY) + glass() + foam_brain(), 1.0)),  # za unutar aplikacije (prozirno)
 }
 for name, content in files.items():

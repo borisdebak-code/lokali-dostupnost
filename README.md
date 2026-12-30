@@ -88,7 +88,7 @@ Lokal koji nije u bazi doda se ako su upisani `lat` i `lng`. Može i ručno u Su
 
 ## Ikona
 
-Ikona: pinta kojoj je pjena mozak, iza prekriženi vilica i nož (tamnoplava #1B2A4A, pivo #F5A524).
+Ikona: pinta kojoj je pjena mozak, iza prekriženi vilica i nož (boje iz loga Kaj Ja Znam: ljubičasta #650F4C, žuta #FFB951).
 Izvor je `design/ikona/generate.py` (SVG); PNG-ovi u `assets/` napravljeni su iz tih SVG-ova.
 Raniji prijedlozi su u `design/ikona-prijedlozi/`.
 

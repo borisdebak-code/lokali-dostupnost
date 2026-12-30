@@ -10,7 +10,7 @@ export function BrandHeader({ subtitle }: { subtitle?: string }) {
       </View>
       <View>
         <Text style={styles.title}>
-          <Text style={{ color: colors.accent }}>Kaj</Text> Ja Znam
+          Kaj Ja Znam
         </Text>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
       </View>
@@ -22,6 +22,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   tile: { width: 38, height: 38, borderRadius: 9, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   logo: { width: 36, height: 36 },
-  title: { fontSize: 17, fontWeight: '800', color: colors.text },
+  title: { fontSize: 17, fontWeight: '900', color: colors.primary, letterSpacing: 0.3 },
   subtitle: { fontSize: 12, color: colors.muted },
 });

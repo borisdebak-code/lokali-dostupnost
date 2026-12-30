@@ -4,9 +4,9 @@ export const colors = {
   text: '#1F2933',
   muted: '#6B7280',
   border: '#E7E1D8',
-  primary: '#1B2A4A',     // tamnoplava iz ikone
-  primarySoft: '#E4E9F2',
-  accent: '#F5A524',      // pivo iz ikone
+  primary: '#650F4C',     // ljubičasta iz loga Kaj Ja Znam
+  primarySoft: '#F4E4EE',
+  accent: '#FFB951',      // žuta iz loga Kaj Ja Znam
   foam: '#FFF4DE',
   jelo: '#D9480F',
   pice: '#1971C2',
