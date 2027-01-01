@@ -22,9 +22,9 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Za grupe', headerTitle: () => <BrandHeader subtitle="Gdje s ekipom?" />, tabBarIcon: icon('people') }} />
-      <Tabs.Screen name="kvizovi" options={{ title: 'Kvizovi', headerTitle: 'Kvizovi', tabBarIcon: icon('bulb') }} />
+      <Tabs.Screen name="index" options={{ title: 'Kvizovi', headerTitle: () => <BrandHeader subtitle="Pub kvizovi u blizini" />, tabBarIcon: icon('bulb') }} />
       <Tabs.Screen name="karta" options={{ title: 'Karta', tabBarIcon: icon('map') }} />
+      <Tabs.Screen name="grupe" options={{ title: 'Za grupe', headerTitle: 'Gdje s ekipom?', tabBarIcon: icon('people') }} />
       <Tabs.Screen name="popis" options={{ title: 'Popis', headerTitle: 'Lokali', tabBarIcon: icon('list') }} />
       <Tabs.Screen name="spremljeno" options={{ title: 'Spremljeno', headerTitle: 'Moj popis', tabBarIcon: icon('bookmark') }} />
     </Tabs>

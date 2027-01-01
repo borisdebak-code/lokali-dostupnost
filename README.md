@@ -31,7 +31,7 @@ supabase/migrations/   shema baze (PostGIS, RLS, funkcije za pretragu i uvoz, dn
 supabase/functions/    Edge funkcija import-osm (uvoz iz OpenStreetMapa, radi na Supabaseu)
 supabase/tests/        lokalni SQL test (bez Supabasea)
 scripts/               isti uvoz kao skripta za vlastito računalo + testovi mapiranja
-src/app/               ekrani (expo-router): (tabs)/index = Za grupe, karta, popis, spremljeno, lokal/[id]
+src/app/               ekrani (expo-router): (tabs)/index = Kvizovi, karta, grupe = Za grupe, popis, spremljeno, lokal/[id]
 src/lib/               Supabase klijent, API, radno vrijeme (opening_hours), oznake
 src/components/        UI komponente
 ```
