@@ -1,6 +1,8 @@
 import { type ComponentType, type Ref, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { StyleSheet } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
+import { KJZ_PLACES } from '../lib/kjz';
+import { KJZ_MARKER_PNG } from '../lib/kjzMarker';
 import { buildMapHtml, type MapMessage, type MapPoint } from '../lib/mapHtml';
 import { colors } from '../lib/theme';
 
@@ -22,14 +24,20 @@ type Props = {
   onMove?: (v: MapViewState) => void;
   onSelect?: (id: string) => void;
   onDeselect?: () => void;
+  /** Dodir na oznaku Kaj Ja Znam */
+  onKjzSelect?: (id: string) => void;
   onError?: (message: string | null) => void;
 };
 
-export function VenueMap({ ref, initial, points, selectedId = null, onMove, onSelect, onDeselect, onError }: Props) {
+export function VenueMap({ ref, initial, points, selectedId = null, onMove, onSelect, onDeselect, onKjzSelect, onError }: Props) {
   const webRef = useRef<WebViewHandle>(null);
   // HTML se gradi jednom; daljnje promjene idu preko injectJavaScript
   const html = useMemo(
-    () => buildMapHtml({ ...initial, colors: { jelo: colors.jelo, pice: colors.pice, me: '#2563EB' } }),
+    () => buildMapHtml({
+        ...initial,
+        colors: { jelo: colors.jelo, pice: colors.pice, me: '#2563EB' },
+        special: { image: KJZ_MARKER_PNG, points: KJZ_PLACES.map(({ id, lat, lng }) => ({ id, lat, lng })) },
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
@@ -58,6 +66,7 @@ export function VenueMap({ ref, initial, points, selectedId = null, onMove, onSe
     if (msg.type === 'move') onMove?.({ lat: msg.lat, lng: msg.lng, radiusM: msg.radiusM, zoom: msg.zoom });
     else if (msg.type === 'select') onSelect?.(msg.id);
     else if (msg.type === 'deselect') onDeselect?.();
+    else if (msg.type === 'kjz') onKjzSelect?.(msg.id);
     else if (msg.type === 'error') onError?.(msg.message);
     else if (msg.type === 'ready') {
       onError?.(null);

@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, SectionList, StyleSheet, Text, View } from 'react-native';
 import { Chip } from '../../components/Chip';
 import { Notice } from '../../components/Section';
+import { KjzCard } from '../../components/KjzCard';
 import { VenueMap, type VenueMapHandle } from '../../components/VenueMap';
 import { getQuizzes, getRegions } from '../../lib/api';
 import { regionZoom } from '../../lib/geo';
@@ -25,6 +26,7 @@ export default function QuizScreen() {
   const [organizer, setOrganizer] = useState<string | null>(null);
   const [mode, setMode] = useState<'popis' | 'karta'>('popis');
   const [selectedVenue, setSelectedVenue] = useState<string | null>(null);
+  const [kjzId, setKjzId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -134,14 +136,25 @@ export default function QuizScreen() {
           initial={{ lat: 45.8131, lng: 15.9775, zoom: 12 }}
           points={points}
           selectedId={selectedVenue}
-          onSelect={setSelectedVenue}
-          onDeselect={() => setSelectedVenue(null)}
+          onSelect={(id) => {
+            setKjzId(null);
+            setSelectedVenue(id);
+          }}
+          onDeselect={() => {
+            setSelectedVenue(null);
+            setKjzId(null);
+          }}
+          onKjzSelect={(id) => {
+            setSelectedVenue(null);
+            setKjzId(id);
+          }}
         />
         <View style={styles.mapTop} pointerEvents="box-none">
           {toggle}
           {filters}
         </View>
-        {selectedRows.length > 0 && (
+        {kjzId && <KjzCard id={kjzId} onClose={() => setKjzId(null)} />}
+        {!kjzId && selectedRows.length > 0 && (
           <View style={styles.mapBottom}>
             {selectedRows.map((r) => (
               <QuizRow key={r.quiz.id} row={r} />

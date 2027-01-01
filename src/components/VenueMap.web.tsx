@@ -15,6 +15,7 @@ type Props = {
   onMove?: (v: MapViewState) => void;
   onSelect?: (id: string) => void;
   onDeselect?: () => void;
+  onKjzSelect?: (id: string) => void;
   onError?: (message: string | null) => void;
 };
 

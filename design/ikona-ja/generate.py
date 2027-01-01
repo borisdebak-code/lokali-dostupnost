@@ -176,3 +176,24 @@ for name, content in final.items():
     with open(os.path.join(DST, name), 'w') as f:
         f.write(content)
 print('konačna ikona ok')
+
+
+# Oznaka za kartu: okrugla pola-pola značka s likom "JA" (bez piva i burgera, da se vidi i u malom)
+def marker():
+    arms_l, arms_r = [(40, 343), (40, 300)], [(805, 346), (805, 300)]
+    cx, cy, R = 425, 320, 560
+    clipL = f'<clipPath id="ML"><rect x="-2000" y="-2000" width="{2000+half}" height="5000"/></clipPath>'
+    clipR = f'<clipPath id="MR"><rect x="{half}" y="-2000" width="5000" height="5000"/></clipPath>'
+    body = (f'<defs>{clipL}{clipR}<clipPath id="MC"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath></defs>'
+            f'<g clip-path="url(#MC)"><rect x="-2000" y="-2000" width="{2000+half}" height="5000" fill="{YELLOW}"/>'
+            f'<rect x="{half}" y="-2000" width="5000" height="5000" fill="{PLUM}"/>'
+            f'<g clip-path="url(#ML)">{figure(PLUM, YELLOW, arms_l, arms_r)}</g>'
+            f'<g clip-path="url(#MR)">{figure(YELLOW, PLUM, arms_l, arms_r)}</g></g>'
+            f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#FFFFFF" stroke-width="70"/>')
+    s = 470 / (R + 35)
+    return svg(f'<g transform="translate({512 - cx*s} {512 - cy*s}) scale({s})">{body}</g>')
+
+
+with open(os.path.join(OUT, 'marker.svg'), 'w') as f:
+    f.write(marker())
+print('oznaka ok')

@@ -8,7 +8,9 @@ Prvenstveno je namijenjena **organizatorima grupa** (kvizovi, okupljanja), a zat
 - **Karta / Popis:** dvije vrste, 🍽 Jelo i 🍺 Piće, s filterima (otvoreno sad, terasa, kartice, Wi‑Fi, psi…).
 - **Lokal:** kapacitet (unutra/terasa), gužva sad, tipična gužva po danu i satu, oprema za kvizove
   (separe, projektor/TV, ozvučenje), radno vrijeme, sezonalnost, link na Google Karte.
-- **Kvizovi:** lokali s redovitim pub kvizovima (npr. Fast Facts Trivia), po danima, kao popis ili na karti.
+- **Kvizovi** (prvi tab): lokali s pub kvizovima, po danima, kao popis ili na karti.
+- **Kaj Ja Znam:** lokacije KJZ kviza (Varadero, Casper, Metropolis) imaju posebnu oznaku na karti;
+  popis je u `src/lib/kjz.ts`, a oznaka se generira u `design/ikona-ja/generate.py` (`marker.svg` → `src/lib/kjzMarker.ts`).
 - **Spremljeno:** shortlista lokala sa statusom dogovora (ideja → kontaktirano → dogovoreno) i bilješkom.
 
 Početne regije su **Zagreb** i **Istočna Slavonija** (Osječko-baranjska i Vukovarsko-srijemska županija).

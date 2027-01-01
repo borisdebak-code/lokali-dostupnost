@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Chip } from '../../components/Chip';
+import { KjzCard } from '../../components/KjzCard';
 import { VenueCard } from '../../components/VenueCard';
 import { VenueMap, type MapViewState, type VenueMapHandle } from '../../components/VenueMap';
 import { getRegions, searchVenues } from '../../lib/api';
@@ -21,6 +22,7 @@ export default function MapScreen() {
   const [view, setView] = useState<MapViewState | null>(null);
   const [venues, setVenues] = useState<Venue[]>([]);
   const [selected, setSelected] = useState<Venue | null>(null);
+  const [kjzId, setKjzId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
   const [category, setCategory] = useState<Category | null>(null);
@@ -85,8 +87,18 @@ export default function MapScreen() {
         points={points}
         selectedId={selected?.id ?? null}
         onMove={setView}
-        onSelect={(id) => setSelected(shown.find((v) => v.id === id) ?? null)}
-        onDeselect={() => setSelected(null)}
+        onSelect={(id) => {
+          setKjzId(null);
+          setSelected(shown.find((v) => v.id === id) ?? null);
+        }}
+        onDeselect={() => {
+          setSelected(null);
+          setKjzId(null);
+        }}
+        onKjzSelect={(id) => {
+          setSelected(null);
+          setKjzId(id);
+        }}
         onError={setMapError}
       />
 
@@ -106,7 +118,9 @@ export default function MapScreen() {
         </ScrollView>
       </View>
 
-      {selected ? (
+      {kjzId ? (
+        <KjzCard id={kjzId} onClose={() => setKjzId(null)} />
+      ) : selected ? (
         <View style={styles.bottom}>
           <VenueCard venue={selected} open={isOpenAt(selected, new Date())} />
           <Pressable onPress={() => setSelected(null)} style={styles.close} hitSlop={10}>

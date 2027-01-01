@@ -11,6 +11,7 @@ export type MapMessage =
   | { type: 'move'; lat: number; lng: number; radiusM: number; zoom: number }
   | { type: 'select'; id: string }
   | { type: 'deselect' }
+  | { type: 'kjz'; id: string }
   | { type: 'error'; message: string };
 
 export type MapPoint = { id: string; lat: number; lng: number; category: 'jelo' | 'pice' };
@@ -20,6 +21,8 @@ type Options = {
   lng: number;
   zoom: number;
   colors: { jelo: string; pice: string; me: string };
+  /** Posebne oznake (Kaj Ja Znam): slika kao data URL + točke */
+  special?: { image: string; points: { id: string; lat: number; lng: number }[] };
   style?: string;
   scriptUrl?: string;
   cssUrl?: string;
@@ -88,6 +91,23 @@ export function buildMapHtml(o: Options): string {
       id: 'me', type: 'circle', source: 'me',
       paint: { 'circle-radius': 7, 'circle-color': cfg.colors.me, 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff' }
     });
+    if (cfg.special && cfg.special.points.length) {
+      var img = new Image();
+      img.onload = function () {
+        map.addImage('special', img, { pixelRatio: 2 });
+        map.addSource('special', { type: 'geojson', data: { type: 'FeatureCollection', features: cfg.special.points.map(function (p) {
+          return { type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { id: p.id } };
+        }) } });
+        map.addLayer({
+          id: 'special', type: 'symbol', source: 'special',
+          layout: {
+            'icon-image': 'special', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+            'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.45, 13, 0.7, 17, 1]
+          }
+        });
+      };
+      img.src = cfg.special.image;
+    }
     loaded = true;
     pending.splice(0).forEach(function (fn) { fn(); });
     post({ type: 'ready' });
@@ -101,6 +121,10 @@ export function buildMapHtml(o: Options): string {
   // Lakše pogađanje malih točaka prstom: traži u kvadratu oko dodira
   map.on('click', function (e) {
     var p = e.point, r = 14;
+    if (map.getLayer('special')) {
+      var sp = map.queryRenderedFeatures([[p.x - r, p.y - r], [p.x + r, p.y + r]], { layers: ['special'] });
+      if (sp.length) { post({ type: 'kjz', id: String(sp[0].properties.id) }); return; }
+    }
     var hits = map.queryRenderedFeatures([[p.x - r, p.y - r], [p.x + r, p.y + r]], { layers: ['venues'] });
     if (hits.length) post({ type: 'select', id: String(hits[0].properties.id) });
     else post({ type: 'deselect' });
